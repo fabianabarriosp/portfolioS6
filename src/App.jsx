@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import Magnet from "./Magnet";
 import ProjectCard from "./ProjectCard";
+import IdIntro from "./IdIntro";
 
 const FW = 1512;
 const FH = 982;
@@ -329,6 +330,11 @@ const MAGNETS = [
 ];
 
 function App() {
+  const [intro, setIntro] = useState(() => !sessionStorage.getItem("introSeen"));
+  function endIntro() {
+    sessionStorage.setItem("introSeen", "1");
+    setIntro(false);
+  }
   const [, forceUpdate] = useState(0);
   useEffect(() => {
     const onResize = () => forceUpdate((n) => n + 1);
@@ -338,6 +344,7 @@ function App() {
 
   return (
     <div className="fridge-container">
+      {intro && <IdIntro onDone={endIntro} />}
       <ProjectCard
         src="/assets/timemachine.mp4"
         startX={px(220)}
