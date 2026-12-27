@@ -21,6 +21,8 @@ function Magnet({
   const [photo, setPhoto] = useState(0);
   const [clicks, setClicks] = useState(0);
   const [wobbling, setWobbling] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  const flippedRef = useRef(false);
   const wrapRef = useRef(null);
   const offsetRef = useRef({ x: 0, y: 0 });
   const velocityRef = useRef({ x: 0, y: 0 });
@@ -31,7 +33,21 @@ function Magnet({
   const mouseStartRef = useRef({ x: 0, y: 0 });
 
   const isSmiley = id === "smiley";
-  const isClickable = isSmiley || ["venezuela", "me", "arsenal"].includes(id);
+  const TRAVEL = {
+    abudhabi: "Abu Dhabi",
+    dublin: "Dublin",
+    lasvegas: "Las Vegas",
+    london: "London",
+    madrid: "Madrid",
+    malta: "Malta",
+    mexico: "Mexico",
+    portugal: "Portugal",
+    singapore: "Singapore",
+    switzerland: "Switzerland",
+  };
+  const isTravel = id in TRAVEL;
+  const isClickable =
+    isSmiley || isTravel || ["venezuela", "me", "arsenal"].includes(id);
   const isLetter = [
     "F",
     "A1",
@@ -48,6 +64,29 @@ function Magnet({
     "O",
     "S",
   ].includes(id);
+
+  // Travel magnets: only one can be open at a time
+  function setFlip(open) {
+    flippedRef.current = open;
+    setFlipped(open);
+    if (open)
+      window.dispatchEvent(new CustomEvent("magnet-open", { detail: id }));
+  }
+  useEffect(() => {
+    if (!isTravel) return;
+    function onOtherOpen(e) {
+      if (e.detail !== id && flippedRef.current) setFlip(false);
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && flippedRef.current) setFlip(false);
+    }
+    window.addEventListener("magnet-open", onOtherOpen);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("magnet-open", onOtherOpen);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [id, isTravel]);
 
   // Reset position on resize
   useEffect(() => {
@@ -96,6 +135,10 @@ function Magnet({
         e.clientX - mouseStartRef.current.x,
         e.clientY - mouseStartRef.current.y,
       );
+      if (isTravel && moved < 5) {
+        setFlip(!flippedRef.current);
+        return;
+      }
       if (id === "me" && moved < 5) {
         setPhoto((n) => (n + 1) % 3);
         setClicks((n) => n + 1);
@@ -147,11 +190,13 @@ function Magnet({
 
   const zIndex = dragging
     ? 999
-    : ["star", "paperclip", "lasvegas"].includes(id)
-      ? 60
-      : wasLastDragged
-        ? 50
-        : (zIndexOverride ?? 1);
+    : flipped
+      ? 990
+      : ["star", "paperclip", "lasvegas"].includes(id)
+        ? 60
+        : wasLastDragged
+          ? 50
+          : (zIndexOverride ?? 1);
 
   return (
     <>
@@ -182,26 +227,69 @@ function Magnet({
           zIndex,
         }}
       >
-        <img
-          src={src}
-          className={isSmiley ? "wiggle" : undefined}
-          style={{
-            display: "block",
-            opacity: id === "me" ? 0 : 1,
-            width: "100%",
-            height: "100%",
-            willChange: "transform",
-            transform: dragging
-              ? `scale(1.1) rotate(${rotate || 0}deg)`
-              : `scale(1) rotate(${rotate || 0}deg)`,
-            transition: dragging ? "transform 0.1s" : "transform 0.3s",
-            filter: dragging
-              ? "drop-shadow(0px 10px 15px rgba(0,0,0,0.35))"
-              : "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))",
-          }}
-          alt=""
-          draggable={false}
-        />
+        {isTravel ? (
+          <div className={flipped ? "flip-card flipped" : "flip-card"}>
+            <img
+              src={src}
+              className={isSmiley ? "wiggle" : undefined}
+              style={{
+                display: "block",
+                opacity: id === "me" ? 0 : 1,
+                width: "100%",
+                height: "100%",
+                willChange: "transform",
+                transform: dragging
+                  ? `scale(1.1) rotate(${rotate || 0}deg)`
+                  : `scale(1) rotate(${rotate || 0}deg)`,
+                transition: dragging ? "transform 0.1s" : "transform 0.3s",
+                filter: dragging
+                  ? "drop-shadow(0px 10px 15px rgba(0,0,0,0.35))"
+                  : "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))",
+              }}
+              alt=""
+              draggable={false}
+            />
+            <div className="flip-back">
+              <div className="polaroid">
+                <img
+                  src={`/assets/travel/${id}.jpeg`}
+                  alt={`Me in ${TRAVEL[id]}`}
+                  draggable={false}
+                />
+                <span className="polaroid-cap">{TRAVEL[id]}</span>
+                <button
+                  className="polaroid-close"
+                  aria-label="Close"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={() => setFlip(false)}
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <img
+            src={src}
+            className={isSmiley ? "wiggle" : undefined}
+            style={{
+              display: "block",
+              opacity: id === "me" ? 0 : 1,
+              width: "100%",
+              height: "100%",
+              willChange: "transform",
+              transform: dragging
+                ? `scale(1.1) rotate(${rotate || 0}deg)`
+                : `scale(1) rotate(${rotate || 0}deg)`,
+              transition: dragging ? "transform 0.1s" : "transform 0.3s",
+              filter: dragging
+                ? "drop-shadow(0px 10px 15px rgba(0,0,0,0.35))"
+                : "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))",
+            }}
+            alt=""
+            draggable={false}
+          />
+        )}
         {id === "me" &&
           ["/assets/me.png", "/assets/me2.png", "/assets/me3.png"].map(
             (photoSrc, i) => (
