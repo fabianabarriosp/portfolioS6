@@ -31,28 +31,7 @@ function Magnet({
   const mouseStartRef = useRef({ x: 0, y: 0 });
 
   const isSmiley = id === "smiley";
-  const isClickable =
-    isSmiley ||
-    [
-      "venezuela",
-      "me",
-      "arsenal",
-      "abudhabi",
-      "concert ticket",
-      "dublin",
-      "lasvegas",
-      "london",
-      "madrid",
-      "malta",
-      "mexico",
-      "paperclip",
-      "photostrip",
-      "portugal",
-      "postit",
-      "singapore",
-      "star",
-      "switzerland",
-    ].includes(id);
+  const isClickable = isSmiley || ["venezuela", "me", "arsenal"].includes(id);
   const isLetter = [
     "F",
     "A1",
