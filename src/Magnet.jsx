@@ -23,6 +23,8 @@ function Magnet({
   const [wobbling, setWobbling] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const flippedRef = useRef(false);
+  const [shift, setShift] = useState({ x: 0, y: 0 });
+  const polaroidRef = useRef(null);
   const wrapRef = useRef(null);
   const offsetRef = useRef({ x: 0, y: 0 });
   const velocityRef = useRef({ x: 0, y: 0 });
@@ -68,6 +70,26 @@ function Magnet({
   // Travel magnets: only one can be open at a time
   function setFlip(open) {
     flippedRef.current = open;
+    if (open && polaroidRef.current) {
+      // Move the open polaroid so it always fits on the screen
+      const r = polaroidRef.current.getBoundingClientRect();
+      const SCALE = 1.9;
+      const MARGIN = 16;
+      const w = r.width * SCALE;
+      const h = r.height * SCALE;
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const fit = (c, size, max) =>
+        size + 2 * MARGIN > max
+          ? max / 2
+          : Math.min(Math.max(c, MARGIN + size / 2), max - MARGIN - size / 2);
+      setShift({
+        x: fit(cx, w, window.innerWidth) - cx,
+        y: fit(cy, h, window.innerHeight) - cy,
+      });
+    } else if (!open) {
+      setShift({ x: 0, y: 0 });
+    }
     setFlipped(open);
     if (open)
       window.dispatchEvent(new CustomEvent("magnet-open", { detail: id }));
@@ -228,7 +250,10 @@ function Magnet({
         }}
       >
         {isTravel ? (
-          <div className={flipped ? "flip-card flipped" : "flip-card"}>
+          <div
+            className={flipped ? "flip-card flipped" : "flip-card"}
+            style={{ translate: `${shift.x}px ${shift.y}px` }}
+          >
             <img
               src={src}
               className={isSmiley ? "wiggle" : undefined}
@@ -250,7 +275,7 @@ function Magnet({
               draggable={false}
             />
             <div className="flip-back">
-              <div className="polaroid">
+              <div className="polaroid" ref={polaroidRef}>
                 <img
                   src={`/assets/travel/${id}.jpeg`}
                   alt={`Me in ${TRAVEL[id]}`}
