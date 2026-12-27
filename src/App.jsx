@@ -339,7 +339,7 @@ function App() {
   return (
     <div className="fridge-container">
       <ProjectCard
-        src="/assets/timemachine.mov"
+        src="/assets/timemachine.mp4"
         startX={px(220)}
         startY={py(215)}
         width={pw(186)}
@@ -348,7 +348,7 @@ function App() {
         projectId="musicbox"
       />
       <ProjectCard
-        src="/assets/brose.mov"
+        src="/assets/brose.mp4"
         startX={px(558)}
         startY={py(493)}
         width={pw(186)}
