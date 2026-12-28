@@ -127,30 +127,30 @@ function ProjectPage() {
         </span>
       </div>
 
-      <div className="pp-hero">
-        <h1 className="pp-line">{project.line}</h1>
-      </div>
-
-      <div className="pp-media">
-        <Media src={project.media} alt={project.full} />
-      </div>
-
-      <div className="pp-body">
-        <p>{project.description}</p>
-        <div>
-          <h4>Tools</h4>
-          <div className="pp-chips">
-            {project.tools.map((t) => (
-              <span key={t} className="pp-chip">
-                {t}
-              </span>
-            ))}
-            {project.link && (
-              <a className="pp-live" href={project.link} target="_blank" rel="noreferrer">
-                visit the website ↗
-              </a>
-            )}
+      {/* Two columns: the story on the left, the work on the right */}
+      <div className="pp-main">
+        <div className="pp-info">
+          <h1 className="pp-line">{project.line}</h1>
+          <div>
+            <h4 className="pp-label">Tools</h4>
+            <div className="pp-chips">
+              {project.tools.map((t) => (
+                <span key={t} className="pp-chip">
+                  {t}
+                </span>
+              ))}
+              {project.link && (
+                <a className="pp-live" href={project.link} target="_blank" rel="noreferrer">
+                  visit the website ↗
+                </a>
+              )}
+            </div>
           </div>
+        </div>
+
+        <div className="pp-media">
+          <Media src={project.media} alt={project.full} />
+          <p className="pp-desc">{project.description}</p>
         </div>
       </div>
 

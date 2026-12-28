@@ -257,3 +257,61 @@
   font-size: 18px;
   padding: 8px 18px;
 }
+
+/* ===== Project layout: text left, video right ===== */
+.pp-main {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  padding-block: 40px 90px;
+}
+.pp-info {
+  position: sticky;
+  top: 80px;
+  display: grid;
+  gap: 28px;
+}
+.pp-main .pp-line {
+  max-width: 14ch;
+}
+.pp-desc {
+  font-size: clamp(15px, 1.2vw, 18px);
+  max-width: 40ch;
+}
+.pp-label {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.pp-main .pp-chip {
+  font-size: 18px;
+  padding: 8px 18px;
+}
+.pp-main .pp-media {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  width: min(100%, 560px);
+  justify-self: end;
+}
+.pp-main .pp-media video,
+.pp-main .pp-media img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: 80vh;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 860px) {
+  .pp-main {
+    grid-template-columns: 1fr;
+  }
+  .pp-info {
+    position: static;
+  }
+}
