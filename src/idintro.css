@@ -4,7 +4,9 @@
   z-index: 10000;
   display: grid;
   place-items: center;
-  background: #ffc1db; /* bubblegum pink */
+  background: var(--grain), var(--brush), var(--steel); /* brushed fridge steel */
+  background-blend-mode: overlay, overlay, normal;
+  background-size: 220px, 700px, cover;
 }
 .intro-open {
   background: transparent;
@@ -16,13 +18,16 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: #ffc1db;
+  background: var(--grain), var(--brush), var(--steel);
+  background-blend-mode: overlay, overlay, normal;
+  background-size: 220px, 700px, 100vw 100%;
 }
 .intro-half-l {
   left: 0;
 }
 .intro-half-r {
   right: 0;
+  background-position: 0 0, 0 0, right top;
 }
 
 .intro-wrap {
@@ -62,7 +67,7 @@
   border-radius: 3.74% / 5.93%;
 }
 .intro-slice {
-  background: linear-gradient(90deg, #b9bcc1, #eceef1 30%, #c4c7cc 55%, #f2f3f5 80%, #b5b8bd);
+  background: linear-gradient(90deg, #eaa3c1, #ffe3ee 30%, #f2b3cd 55%, #fff0f6 80%, #e79cbc);
 }
 .intro-face {
   overflow: hidden;
@@ -86,11 +91,12 @@
   pointer-events: none;
 }
 .intro-metal {
-  opacity: 0.55;
+  /* soft metallic pink */
+  opacity: 0.5;
   mix-blend-mode: multiply;
   background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.018) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
-    linear-gradient(115deg, rgba(176, 186, 200, 0.28), rgba(255, 255, 255, 0) 35%, rgba(160, 170, 186, 0.22) 65%, rgba(255, 255, 255, 0));
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.015) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
+    linear-gradient(110deg, #ffb6d2 0%, #fff0f6 25%, #f7b4cf 45%, #ffe4ef 62%, #ffbcd6 80%, #fff2f7 100%);
 }
 .intro-gloss {
   mix-blend-mode: soft-light;

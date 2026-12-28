@@ -1,228 +1,259 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap");
-
-/* ===== PROJECT PAGE: PINNED SHEET ===== */
+/* ===== PROJECT PAGE (Coralie-style statement + More projects) ===== */
 .pp-page {
   position: fixed;
   inset: 0;
   overflow-y: auto;
-  padding: 28px 4% 56px;
-  background-image:
-    linear-gradient(rgba(236, 238, 237, 0.55), rgba(236, 238, 237, 0.55)),
-    url("/assets/fridge.png");
-  background-size: cover;
-  background-position: center;
-  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  color: #1c1f1d;
-  /* page flip in*/
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) 60px max(20px, env(safe-area-inset-left, 0px));
+  font-family: "Inter Tight", system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-user-select: text;
+  user-select: text;
   opacity: 0;
-  transform: perspective(1200px) rotateY(-90deg);
-  transform-origin: left center;
-  transition:
-    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.4s ease;
 }
-.pp-page.pp-visible {
+.pp-visible {
   opacity: 1;
-  transform: perspective(1200px) rotateY(0deg);
 }
-
-/* back button */
+.pp-bar {
+  position: sticky;
+  top: 0;
+  height: 4px;
+  background: var(--hot);
+  z-index: 3;
+  margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+}
+.pp-top {
+  position: sticky;
+  top: 4px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 12px;
+}
 .pp-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font:
-    700 0.95rem/1 "Atkinson Hyperlegible",
-    system-ui,
-    sans-serif;
-  color: #1c1f1d;
-  background: #ffffff;
-  border: 1px solid #d8dddb;
+  font: 500 15px "Inter Tight", system-ui, sans-serif;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
   border-radius: 999px;
-  padding: 9px 16px 9px 10px;
+  padding: 8px 16px;
   cursor: pointer;
-  transition: translate 0.2s;
 }
-.pp-back:hover {
-  translate: -3px 0;
+.pp-back:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
 }
-.pp-back-dot {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #f2c94c;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
-  display: inline-grid;
-  place-items: center;
-  font-size: 12px;
+.pp-small {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
-
-/* the white sheet */
-.pp-sheet {
-  position: relative;
-  background: #ffffff;
-  max-width: 900px;
-  margin: 40px auto 0;
-  padding: 48px clamp(20px, 5vw, 60px);
-  border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.pp-pin {
-  position: absolute;
-  top: -36px;
-  left: 50%;
-  translate: -50% 0;
-  width: 76px;
-  transition: rotate 0.3s;
-}
-.pp-pin:hover {
-  rotate: 12deg;
-}
-
-/* title + polaroid */
-.pp-head {
+.pp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 30px;
+  align-items: start;
+  padding-block: 50px;
 }
-.pp-text {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.pp-line {
+  font-size: clamp(34px, 4.4vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  max-width: 17ch;
+  text-wrap: balance;
 }
-.pp-title {
-  font-family: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  font-weight: 800;
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin: 0;
+.pp-meta {
+  justify-self: end;
+  text-align: right;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
 }
-.pp-desc {
-  font-size: 1.12rem;
-  line-height: 1.6;
-  color: #5f6763;
-  margin: 0;
-  max-width: 46ch;
+.pp-live {
+  background: var(--pink);
+  color: var(--ink);
+  font-size: 18px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
 }
-
-.pp-polaroid {
-  position: relative;
-  background: #ffffff;
-  padding: 10px 10px 36px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-  rotate: 3deg;
-  transition: rotate 0.3s;
-}
-.pp-polaroid:hover {
-  rotate: 0deg;
-}
-.pp-clip {
-  position: absolute;
-  top: -30px;
-  right: 18px;
-  width: 30px;
-  rotate: 8deg;
+.pp-live:hover {
+  background: var(--hot);
 }
 .pp-media {
-  aspect-ratio: 1254 / 1066;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #e9ecea;
+  display: grid;
+  place-items: center;
 }
 .pp-media video,
 .pp-media img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 760px);
+  max-height: 70vh;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+}
+.pp-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 30px;
+  padding-block: 60px;
+}
+.pp-body p {
+  font-size: clamp(18px, 1.7vw, 22px);
+  max-width: 42ch;
+}
+.pp-body h4 {
+  margin-bottom: 12px;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-weight: 500;
+}
+.pp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pp-chip {
+  flex: none;
+  font-size: 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* More projects: huge rows that flood with colour on hover */
+.pp-more {
+  padding-block: 40px 20px;
+}
+.pp-more h2 {
+  font-size: clamp(48px, 9vw, 140px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.85;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+.pp-rows {
+  border-top: 1px solid var(--ink);
+}
+.pp-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  padding: 6px 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  overflow: hidden;
+}
+.pp-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pp-row:hover::before,
+.pp-row:focus-visible::before {
+  transform: scaleY(1);
+}
+.pp-row:focus-visible {
+  outline: none;
+}
+.pp-row > * {
+  position: relative;
+}
+.pp-row.light:hover,
+.pp-row.light:focus-visible {
+  color: #fff;
+}
+.pp-num {
+  font-size: 13px;
+  width: 38px;
+  flex: none;
+}
+.pp-t {
+  font-size: clamp(34px, 7.4vw, 118px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: translate 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pp-row:hover .pp-t {
+  translate: 14px 0;
+}
+.pp-yr {
+  margin-left: auto;
+  font-size: 13px;
+  flex: none;
+}
+.pp-peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: min(30vw, 340px);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  perspective: 900px;
+}
+.pp-peek-in {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  padding: 8px 8px 30px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+.pp-peek-in video,
+.pp-peek-in img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.pp-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  text-align: center;
-  font-family: "Caveat", "Comic Sans MS", cursive;
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-/* tools, centred */
-.pp-tools {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-align: center;
-  border-top: 1px solid #d8dddb;
-  padding-top: 18px;
-}
-.pp-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #5f6763;
-}
-.pp-tools-list {
-  font-weight: 700;
-}
-
-/* yellow skill bubbles */
-.pp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.pp-tags li {
-  background: #ffd84d;
-  color: #1c1f1d;
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
-}
-
-/*polaroid under the title */
-@media (max-width: 700px) {
-  .pp-head {
-    grid-template-columns: 1fr;
+@media (hover: none) {
+  .pp-peek {
+    display: none;
   }
 }
-
+.pp-wipe {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transition: all 0.65s cubic-bezier(0.7, 0, 0.2, 1);
+}
 @media (prefers-reduced-motion: reduce) {
   .pp-page,
-  .pp-polaroid,
-  .pp-pin,
-  .pp-back {
+  .pp-row::before,
+  .pp-t,
+  .pp-wipe {
     transition: none;
   }
 }
 
-/* live site button */
-.pp-live {
-  align-self: center;
-  font:
-    700 0.95rem/1 "Atkinson Hyperlegible",
-    system-ui,
-    sans-serif;
-  background: #1c1f1d;
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 999px;
-  padding: 13px 22px;
-  transition: scale 0.35s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-.pp-live:hover {
-  scale: 1.06;
+/* bigger tool chips on the project page */
+.pp-body .pp-chip {
+  font-size: 18px;
+  padding: 8px 18px;
 }

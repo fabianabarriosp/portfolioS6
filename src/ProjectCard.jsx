@@ -21,12 +21,10 @@ function ProjectCard({
   const isVideo =
     src.endsWith(".mov") || src.endsWith(".mp4") || src.endsWith(".webm");
 
-  const sharedStyle = {
-    position: "absolute",
-    left: startX,
-    top: startY,
-    width: width,
-    height: height,
+  const mediaStyle = {
+    display: "block",
+    width: "100%",
+    height: "100%",
     cursor: "pointer",
     userSelect: "none",
     borderRadius: 12,
@@ -38,33 +36,49 @@ function ProjectCard({
     transition: clicked
       ? "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)"
       : "transform 0.3s",
-    filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.2))",
-    zIndex: clicked ? 999 : 2,
   };
 
-  if (isVideo) {
-    return (
-      <video
-        src={src}
-        onClick={handleClick}
-        style={sharedStyle}
-        autoPlay
-        loop
-        muted
-        playsInline
-        draggable={false}
-      />
-    );
-  }
-
   return (
-    <img
-      src={src}
-      onClick={handleClick}
-      style={sharedStyle}
-      alt=""
-      draggable={false}
-    />
+    // The outer box holds the spot on the fridge; the inner one floats in 3D (moved by App.jsx)
+    <div
+      className="card-hold"
+      style={{
+        position: "absolute",
+        left: startX,
+        top: startY,
+        width,
+        height,
+        perspective: 1000,
+        zIndex: clicked ? 999 : 2,
+      }}
+    >
+      <div
+        className="card-float"
+        data-card={projectId}
+        data-still={clicked ? "1" : undefined}
+      >
+        {isVideo ? (
+          <video
+            src={src}
+            onClick={handleClick}
+            style={mediaStyle}
+            autoPlay
+            loop
+            muted
+            playsInline
+            draggable={false}
+          />
+        ) : (
+          <img
+            src={src}
+            onClick={handleClick}
+            style={mediaStyle}
+            alt=""
+            draggable={false}
+          />
+        )}
+      </div>
+    </div>
   );
 }
 

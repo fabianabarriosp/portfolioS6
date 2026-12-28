@@ -247,8 +247,14 @@ function Magnet({
           cursor: dragging ? "grabbing" : isClickable ? "pointer" : "grab",
           userSelect: "none",
           zIndex,
+          perspective: 1000,
         }}
       >
+        <div
+          className="m3d"
+          data-float={id}
+          data-still={dragging || flipped ? "1" : undefined}
+        >
         {isTravel ? (
           <div
             className={flipped ? "flip-card flipped" : "flip-card"}
@@ -269,7 +275,7 @@ function Magnet({
                 transition: dragging ? "transform 0.1s" : "transform 0.3s",
                 filter: dragging
                   ? "drop-shadow(0px 10px 15px rgba(0,0,0,0.35))"
-                  : "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))",
+                  : "none",
               }}
               alt=""
               draggable={false}
@@ -309,7 +315,7 @@ function Magnet({
               transition: dragging ? "transform 0.1s" : "transform 0.3s",
               filter: dragging
                 ? "drop-shadow(0px 10px 15px rgba(0,0,0,0.35))"
-                : "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))",
+                : "none",
             }}
             alt=""
             draggable={false}
@@ -374,6 +380,7 @@ function Magnet({
             ))}
           </div>
         )}
+        </div>
       </div>
 
       {confetti &&

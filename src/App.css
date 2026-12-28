@@ -7,22 +7,54 @@
   user-select: none;
 }
 
-body,
-html,
-#root {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
 
+.stage {
+  position: relative;
+  height: 100vh;
+}
 .fridge-container {
+  position: sticky;
+  top: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url("/assets/fridge.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.stage-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  padding: 0 max(20px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: space-between;
+  font: 500 13px "Inter Tight", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #121214;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== 3D FLOATING MAGNETS ===== */
+.m3d {
   position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.m3d-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.card-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 a[data-pin-href],
@@ -277,7 +309,7 @@ a[data-pin-href],
 }
 
 /* ===== MAGNET HOVER: POP ===== */
-.magnet-pop:not(.is-dragging):hover > img {
+.magnet-pop:not(.is-dragging):hover > .m3d > img:not(.m3d-layer) {
   scale: 1.08;
   filter: drop-shadow(0px 8px 10px rgba(0, 0, 0, 0.28)) !important;
   transition:
@@ -286,7 +318,7 @@ a[data-pin-href],
     scale 0.35s cubic-bezier(0.34, 1.8, 0.5, 1),
     filter 0.2s !important;
 }
-.magnet-pop > img {
+.magnet-pop > .m3d > img:not(.m3d-layer) {
   transition:
     transform 0.3s,
     opacity 0.9s,
@@ -294,7 +326,7 @@ a[data-pin-href],
     filter 0.2s !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .magnet-pop:not(.is-dragging):hover > img {
+  .magnet-pop:not(.is-dragging):hover > .m3d > img:not(.m3d-layer) {
     scale: 1;
   }
 }
@@ -365,11 +397,51 @@ a[data-pin-href],
 .polaroid-close:hover {
   color: #1c1f1d;
 }
-.magnet-pop:not(.is-dragging):hover > .flip-card:not(.flipped) > img {
+.magnet-pop:not(.is-dragging):hover > .m3d > .flip-card:not(.flipped) > img {
   scale: 1.08;
 }
 @media (prefers-reduced-motion: reduce) {
   .flip-card {
     transition: none;
+  }
+}
+
+/* ===== MAGNET SHADOWS =====
+   A soft painted shadow under each magnet. It is much lighter for the browser than a
+   drop-shadow filter, which had to be recalculated every frame while the magnets float. */
+.m3d::before,
+.card-float::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 24%;
+  bottom: -9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  /* sits just behind the magnet, and fades in together with it */
+  transform: translateZ(-2px);
+}
+.card-float {
+  position: relative;
+}
+
+/* ===== "drag the magnets" label that follows the mouse ===== */
+.drag-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 950;
+  pointer-events: none;
+  color: #121214;
+  font: 500 14px "Inter Tight", system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+@media (hover: none) {
+  .drag-tip {
+    display: none;
   }
 }
